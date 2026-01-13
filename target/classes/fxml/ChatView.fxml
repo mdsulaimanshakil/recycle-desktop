@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.recycle.desktop.controller.ChatController"
+      spacing="0" styleClass="chat-container">
+    
+    <!-- Left Panel: Contacts List -->
+    <VBox prefWidth="280" styleClass="chat-contacts-panel">
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+        </padding>
+        
+        <Label text="Conversations" styleClass="panel-title"/>
+        
+        <TextField fx:id="searchField" promptText="Search contacts..." styleClass="search-field">
+            <VBox.margin>
+                <Insets top="10" bottom="10"/>
+            </VBox.margin>
+        </TextField>
+        
+        <ListView fx:id="contactsListView" VBox.vgrow="ALWAYS" styleClass="contacts-list"/>
+    </VBox>
+    
+    <!-- Right Panel: Chat Messages -->
+    <VBox HBox.hgrow="ALWAYS" styleClass="chat-messages-panel">
+        <!-- Chat Header -->
+        <HBox fx:id="chatHeader" alignment="CENTER_LEFT" spacing="15" styleClass="chat-header">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            
+            <VBox>
+                <Label fx:id="contactNameLabel" text="Select a contact" styleClass="contact-name"/>
+                <Label fx:id="contactRoleLabel" text="" styleClass="contact-role"/>
+            </VBox>
+        </HBox>
+        
+        <!-- Messages Area -->
+        <ScrollPane fx:id="messagesScrollPane" VBox.vgrow="ALWAYS" fitToWidth="true" styleClass="messages-scroll">
+            <VBox fx:id="messagesContainer" spacing="10" styleClass="messages-container">
+                <padding>
+                    <Insets top="15" right="20" bottom="15" left="20"/>
+                </padding>
+            </VBox>
+        </ScrollPane>
+        
+        <!-- Message Input -->
+        <HBox spacing="10" alignment="CENTER" styleClass="message-input-area">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            
+            <TextField fx:id="messageField" promptText="Type a message..." 
+                       HBox.hgrow="ALWAYS" styleClass="message-input" onAction="#handleSendMessage"/>
+            <Button fx:id="sendButton" text="Send" onAction="#handleSendMessage" styleClass="send-button"/>
+        </HBox>
+    </VBox>
+</HBox>

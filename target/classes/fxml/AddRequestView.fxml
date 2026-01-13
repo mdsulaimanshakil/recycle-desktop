@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.recycle.desktop.controller.AddRequestController"
+      spacing="20" styleClass="add-request-container">
+    <padding>
+        <Insets top="20" right="30" bottom="20" left="30"/>
+    </padding>
+    
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="New Pickup Request" styleClass="section-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel" styleClass="secondary-button"/>
+    </HBox>
+    
+    <HBox spacing="30" VBox.vgrow="ALWAYS">
+        <!-- Left Panel: Add Items -->
+        <VBox spacing="15" prefWidth="400" styleClass="card">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <Label text="Add Recyclable Items" styleClass="card-title"/>
+            
+            <VBox spacing="10">
+                <Label text="Category" styleClass="field-label"/>
+                <ComboBox fx:id="categoryComboBox" maxWidth="Infinity" styleClass="combo-box-custom"/>
+            </VBox>
+            
+            <VBox spacing="10">
+                <Label text="Quantity (kg)" styleClass="field-label"/>
+                <TextField fx:id="quantityField" promptText="Enter weight in kg" styleClass="text-field-custom"/>
+            </VBox>
+            
+            <VBox spacing="10">
+                <Label text="Description (optional)" styleClass="field-label"/>
+                <TextArea fx:id="descriptionField" promptText="Add any notes about this item" 
+                          prefRowCount="3" styleClass="text-area-custom"/>
+            </VBox>
+            
+            <Button fx:id="addItemButton" text="+ Add Item" onAction="#handleAddItem" 
+                    maxWidth="Infinity" styleClass="secondary-button"/>
+        </VBox>
+        
+        <!-- Right Panel: Items List and Submit -->
+        <VBox spacing="15" HBox.hgrow="ALWAYS" styleClass="card">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <Label text="Your Items" styleClass="card-title"/>
+            
+            <ListView fx:id="itemsListView" VBox.vgrow="ALWAYS" styleClass="items-list"/>
+            
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Total Weight:" styleClass="field-label"/>
+                <Label fx:id="totalWeightLabel" text="0 kg" styleClass="total-weight"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="removeItemButton" text="Remove Selected" onAction="#handleRemoveItem" 
+                        styleClass="danger-button"/>
+            </HBox>
+            
+            <Separator/>
+            
+            <VBox spacing="10">
+                <Label text="Pickup Address" styleClass="field-label"/>
+                <TextField fx:id="addressField" promptText="Enter your pickup address" styleClass="text-field-custom"/>
+            </VBox>
+            
+            <HBox spacing="10">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Latitude" styleClass="field-label"/>
+                    <TextField fx:id="latitudeField" promptText="e.g., 40.7128" styleClass="text-field-custom"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Longitude" styleClass="field-label"/>
+                    <TextField fx:id="longitudeField" promptText="e.g., -74.0060" styleClass="text-field-custom"/>
+                </VBox>
+            </HBox>
+            
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+            
+            <Button fx:id="submitButton" text="Submit Request" onAction="#handleSubmit" 
+                    maxWidth="Infinity" styleClass="primary-button"/>
+        </VBox>
+    </HBox>
+</VBox>

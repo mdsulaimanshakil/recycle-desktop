@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.recycle.desktop.controller.AdminDashboardController"
+            styleClass="dashboard-container">
+    
+    <!-- Top Navigation Bar -->
+    <top>
+        <HBox styleClass="top-nav admin-nav" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+            
+            <Label text="♻ ReCycle Admin" styleClass="nav-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <HBox spacing="15" alignment="CENTER">
+                <Label fx:id="welcomeLabel" styleClass="welcome-text"/>
+                <Button fx:id="logoutButton" text="Logout" onAction="#handleLogout" styleClass="secondary-button"/>
+            </HBox>
+        </HBox>
+    </top>
+    
+    <!-- Left Sidebar -->
+    <left>
+        <VBox styleClass="sidebar admin-sidebar" spacing="5" prefWidth="200">
+            <padding>
+                <Insets top="20" right="10" bottom="20" left="10"/>
+            </padding>
+            
+            <Label text="ADMIN PANEL" styleClass="sidebar-header"/>
+            
+            <Button fx:id="requestsButton" text="📋  Pending Requests" onAction="#showPendingRequests" 
+                    maxWidth="Infinity" styleClass="sidebar-button" alignment="CENTER_LEFT"/>
+            <Button fx:id="chatButton" text="💬  Messages" onAction="#showChat" 
+                    maxWidth="Infinity" styleClass="sidebar-button" alignment="CENTER_LEFT"/>
+            <Button fx:id="usersButton" text="👥  Users" onAction="#showUsers" 
+                    maxWidth="Infinity" styleClass="sidebar-button" alignment="CENTER_LEFT"/>
+            <Button fx:id="profileButton" text="👤  Profile" onAction="#showProfile" 
+                    maxWidth="Infinity" styleClass="sidebar-button" alignment="CENTER_LEFT"/>
+        </VBox>
+    </left>
+    
+    <!-- Main Content Area -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+        </StackPane>
+    </center>
+</BorderPane>
